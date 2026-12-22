@@ -18,6 +18,8 @@ ProtectSystem=strict
 ReadWritePaths=/srv/shop/www
 ProtectHome=yes
 PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
 
 [Install]
 WantedBy=multi-user.target

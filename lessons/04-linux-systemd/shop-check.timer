@@ -1,0 +1,10 @@
+[Unit]
+Description=Run shop status check every minute
+
+[Timer]
+OnCalendar=*:0/1
+Persistent=true
+Unit=shop-check.service
+
+[Install]
+WantedBy=timers.target
