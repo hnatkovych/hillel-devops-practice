@@ -1,0 +1,25 @@
+# Сервіс shop-status для ДЗ 4
+
+[Unit]
+Description=shop status writer
+After=local-fs.target
+
+[Service]
+Type=simple
+User=shop
+Group=shopdev
+Environment=SHOP_ROOT=/srv/shop/www
+ExecStart=/usr/local/bin/shop-status
+Restart=on-failure
+RestartSec=2s
+MemoryMax=64M
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/shop/www
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+
+[Install]
+WantedBy=multi-user.target

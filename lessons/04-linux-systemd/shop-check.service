@@ -1,0 +1,8 @@
+[Unit]
+Description=Check shop status endpoint
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/curl -fsS http://localhost/status.json
